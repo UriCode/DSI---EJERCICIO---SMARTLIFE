@@ -1,0 +1,46 @@
+@startuml smartlife
+'Defino la interface Plan'
+interface Plan{
+    +calcularTarifaFinal(cliente: Cliente): double
+}
+
+'Defino los distintos tipos de planes que implementan la interfaz'
+'Plan Hogar'
+class PlanHogar implements Plan{
+    -tarifaBase: double
+    +calcularTarifaFinal(cliente: Cliente): double
+}
+
+'Plan Comercio'
+class PlanComercio implements Plan{
+    -tarifaBase: double
+    -adicionalPorDispositibo: double
+    +calcularTarifaFinal(cliente: Cliente): double
+}
+
+'Plan Corporativo'
+class PlanCorporativo implements Plan{
+    -tarifaPersonalizada: double
+    -porcentajeDescuento: double
+    +calcularTarifaFinal(cliente: Cliente): double
+}
+
+'Defino la clase Cliente'
+class Cliente{
+    - plan: Plan
+    - dispositivos: Int
+    + getDispositivos(): Int
+    + getPlan(): Plan
+}
+
+'Defino la clase FacturaMensual'
+class FacturaMensual{
+    - cliente: Cliente
+    +calcularMonto(): double
+}
+
+'Defino las relaciones'
+Cliente --> Plan : tiene un >
+FacturaMensual --> Cliente : se genera para >
+
+@enduml
